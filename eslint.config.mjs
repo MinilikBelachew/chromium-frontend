@@ -3,6 +3,7 @@ import eslintConfigPrettier from "eslint-config-prettier";
 import reactPlugin from "eslint-plugin-react";
 import hooksPlugin from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
+import nextPlugin from "@next/eslint-plugin-next";
 
 export default [
     js.configs.recommended,
@@ -13,6 +14,7 @@ export default [
         plugins: {
             react: reactPlugin,
             "react-hooks": hooksPlugin,
+            "@next/next": nextPlugin,
         },
         languageOptions: {
             parserOptions: {

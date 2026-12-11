@@ -8,7 +8,7 @@ import { store } from "@/context/store";
  * Always drops access + refresh tokens and RTK cache.
  */
 export function clearClientAuthSession(): void {
-  clearAuthTokens();
-  clearCreatorSession();
-  store.dispatch(api.util.resetApiState());
+    clearAuthTokens();
+    clearCreatorSession();
+    store.dispatch(api.util.resetApiState());
 }

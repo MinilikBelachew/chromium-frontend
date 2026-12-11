@@ -7,12 +7,12 @@ import "./services/analyticsApi";
 import "./services/gamesApi";
 
 export const store = configureStore({
-  reducer: {
-    menu: menuReducer,
-    [api.reducerPath]: api.reducer,
-  },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(api.middleware),
+    reducer: {
+        menu: menuReducer,
+        [api.reducerPath]: api.reducer,
+    },
+    middleware: getDefaultMiddleware =>
+        getDefaultMiddleware().concat(api.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

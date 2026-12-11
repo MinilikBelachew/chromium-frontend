@@ -14,23 +14,23 @@ import Integrations from "@/components/features/home/integrations/Integrations";
 import BigCta from "@/components/features/home/cta/BigCta";
 
 const HomePage: React.FC = () => {
-  return (
-    <LandingShell>
-      <main>
-        <Hero />
-        <Marquee />
-        <Features />
-        <HowItWorks />
-        <Testimonials />
-        <Pricing />
-        <Showcase />
-        <Faq />
-        <Integrations />
-        <BigCta />
-      </main>
-      <Footer />
-    </LandingShell>
-  );
+    return (
+        <LandingShell>
+            <main>
+                <Hero />
+                <Marquee />
+                <Features />
+                <HowItWorks />
+                <Testimonials />
+                <Pricing />
+                <Showcase />
+                <Faq />
+                <Integrations />
+                <BigCta />
+            </main>
+            <Footer />
+        </LandingShell>
+    );
 };
 
 export default HomePage;

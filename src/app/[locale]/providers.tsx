@@ -8,16 +8,16 @@ import { IndexType } from "@/interfaces/index.interface";
 import { Provider } from "react-redux";
 
 const Providers = ({ children }: IndexType) => {
-  return (
-    <Provider store={store}>
-      <ThemeProvider>
-        <AuthSessionProvider>
-          <NavigationLoader />
-          {children}
-        </AuthSessionProvider>
-      </ThemeProvider>
-    </Provider>
-  );
+    return (
+        <Provider store={store}>
+            <ThemeProvider>
+                <AuthSessionProvider>
+                    <NavigationLoader />
+                    {children}
+                </AuthSessionProvider>
+            </ThemeProvider>
+        </Provider>
+    );
 };
 
 export default Providers;

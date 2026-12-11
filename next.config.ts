@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     productionBrowserSourceMaps: false,
     typescript: {
         ignoreBuildErrors: true,
-    }
+    },
 };
 
 export default withNextIntl(nextConfig);
