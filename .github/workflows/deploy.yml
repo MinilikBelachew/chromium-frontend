@@ -107,18 +107,25 @@ jobs:
                       set -e
                       echo "Starting deployment on VPS for environment: $TARGET_ENV (Image: $IMAGE_NAME)..."
 
-                      # 1. Set environment variables, folder paths, and project names
-                      if [ "$TARGET_ENV" = "production" ]; then
-                        ROOT_DIR="/var/www/virwo"
-                        SERVICE_DIR="/var/www/virwo/frontend"
-                        PROJECT_NAME="virwo"
-                        ENV_CONTENT="$PROD_ENV"
-                      else
-                        ROOT_DIR="/var/www/virwo-stage"
-                        SERVICE_DIR="/var/www/virwo-stage/frontend"
-                        PROJECT_NAME="virwo-stage"
-                        ENV_CONTENT="$STAGE_ENV"
-                      fi
+            # 2. Write standardized docker-compose.prod.yml with fallback
+            cat << 'EOF' > docker-compose.prod.yml
+            services:
+              frontend:
+                image: ${DOCKER_IMAGE:-ghcr.io/minilikbelachew/chromium-frontend:production}
+                container_name: virwo-frontend
+                restart: always
+                ports:
+                  - "127.0.0.1:${FRONTEND_PORT:-3090}:3000"
+                env_file:
+                  - .env
+                environment:
+                  NODE_ENV: ${NODE_ENV:-production}
+                  PORT: ${PORT:-3000}
+                  NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://virwo.learnica.net/backend/v1}
+                networks:
+                  - frontend-network
+                labels:
+                  io.portainer.accesscontrol.teams: virwo
 
                       mkdir -p "$SERVICE_DIR"
                       sudo chown -R $USER:$USER "$ROOT_DIR" 2>/dev/null || true

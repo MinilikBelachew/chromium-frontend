@@ -1,18 +1,20 @@
 services:
-    frontend:
-        image: ${DOCKER_IMAGE:-ghcr.io/minilikbelachew/chromium-frontend:production}
-        container_name: virwo-frontend
-        restart: always
-        ports:
-            - "127.0.0.1:${FRONTEND_PORT:-3090}:3000"
-        env_file:
-            - .env
-        environment:
-            NODE_ENV: ${NODE_ENV:-production}
-            PORT: ${PORT:-3000}
-            NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://virwo.learnica.net/backend/v1}
-        networks:
-            - frontend-network
+  frontend:
+    image: ${DOCKER_IMAGE:-ghcr.io/minilikbelachew/chromium-frontend:production}
+    container_name: virwo-frontend
+    restart: always
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3090}:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: ${PORT:-3000}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://virwo.learnica.net/backend/v1}
+    networks:
+      - frontend-network
+    labels:
+      io.portainer.accesscontrol.teams: virwo
 
 networks:
     frontend-network:
